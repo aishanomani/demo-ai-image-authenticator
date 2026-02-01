@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Share+Tech+Mono&display=swap');
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Share Tech Mono', monospace;
+  color: #00ff9c;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 32px;
+  padding: 40px 20px;
+
+  background: black;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 156, 0.18) 0px,
+      rgba(0, 255, 156, 0.18) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  animation: scan 3.5s linear infinite;
+  z-index: -1;
+}
+
+@keyframes scan {
+  from { background-position-y: 0; }
+  to { background-position-y: 400px; }
+}
+
+.title-box {
+  max-width: 720px;
+  width: 100%;
+  padding: 26px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  border: 2px solid #00ff9c;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 28px rgba(0, 255, 156, 0.55);
+}
+
+.title-box h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.creator {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.card {
+  max-width: 720px;
+  width: 100%;
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  border: 2px solid #00ff9c;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.78);
+
+  box-shadow:
+    0 0 25px rgba(0, 255, 156, 0.4),
+    inset 0 0 14px rgba(0, 255, 156, 0.25);
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-bottom: 26px;
+  max-width: 560px;
+}
+
+input[type="file"] {
+  display: block;
+  margin: 0 auto 28px;
+
+  padding: 14px;
+  width: 100%;
+  max-width: 420px;
+
+  border: 2px dashed #00ff9c;
+  border-radius: 12px;
+
+  background: black;
+  color: #00ff9c;
+  cursor: pointer;
+  text-align: center;
+}
+
+button {
+  margin-top: 18px;
+
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: 2px solid #00ff9c;
+
+  background: transparent;
+  color: #00ff9c;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #00ff9c;
+  color: black;
+  box-shadow: 0 0 22px #00ff9c;
+}
+
+.result-card h2 {
+  font-family: 'Orbitron', sans-serif;
+  margin-bottom: 18px;
+}
+
+#result {
+  font-size: 0.95rem;
+  max-width: 560px;
+}
+
+#previewContainer {
+  display: flex;
+  justify-content: center;
+}
+
+#previewContainer img {
+  max-width: 100%;
+  margin-top: 18px;
+  border-radius: 10px;
+  border: 1px solid #00ff9c;
+}
+
+@media (max-width: 600px) {
+  .title-box h1 {
+    font-size: 1.6rem;
+  }
+
+  .card,
+  .title-box {
+    padding: 22px;
+  }
+}
+
